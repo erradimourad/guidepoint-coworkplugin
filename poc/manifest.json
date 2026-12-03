@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "373390cf-f12d-49d5-8975-159fe9627e31",
+  "developer": {
+    "name": "REPLACE_WITH_PUBLISHER_NAME",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Guidepoint PoC",
+    "full": "Guidepoint MCP diagnostic plugin for Copilot Cowork"
+  },
+  "description": {
+    "short": "Diagnostic Guidepoint MCP integration. Not for production.",
+    "full": "Connects to an existing diagnostic APIM endpoint without client authentication. Includes a research-only skill, but the server also exposes account-changing tools. For an explicitly approved, limited test only; not for production or organization-wide deployment."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0078D4",
+  "agentSkills": [
+    {
+      "folder": "skills/guidepoint-research"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "guidepoint-mcp-poc",
+      "displayName": "Guidepoint MCP PoC",
+      "description": "Diagnostic connection to Guidepoint through APIM. No frontend authentication.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://example.com/REPLACE_WITH_DIAGNOSTIC_MCP_PATH",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}

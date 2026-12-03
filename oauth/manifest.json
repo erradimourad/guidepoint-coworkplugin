@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "92d537f5-ff8b-48b2-b2a7-c4bfeb7ae659",
+  "developer": {
+    "name": "REPLACE_WITH_PUBLISHER_NAME",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "Guidepoint Entra",
+    "full": "Guidepoint MCP authenticated plugin for Copilot Cowork"
+  },
+  "description": {
+    "short": "Guidepoint research through an authenticated MCP gateway.",
+    "full": "Connects Copilot Cowork to an OAuth-protected APIM MCP endpoint. Requires a separately configured gateway and Microsoft Enterprise token store registration. Backend Guidepoint identity, entitlements, and tool permissions must be enforced by the service."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0078D4",
+  "agentSkills": [
+    {
+      "folder": "skills/guidepoint-research"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "guidepoint-mcp-oauth",
+      "displayName": "Guidepoint authenticated MCP",
+      "description": "Guidepoint tools through a separately deployed OAuth-protected APIM endpoint.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://example.com/REPLACE_WITH_PROTECTED_MCP_PATH",
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "REPLACE_WITH_AUTH_CONFIG_ID"
+          }
+        }
+      }
+    }
+  ]
+}
