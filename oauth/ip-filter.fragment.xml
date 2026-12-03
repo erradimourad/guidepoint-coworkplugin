@@ -1,0 +1,6 @@
+<fragment>
+  <ip-filter id="guidepoint-ip-filter" action="allow">
+    <address>__APP_GATEWAY_SOURCE_IP__</address>
+    <address-range from="__APP_GATEWAY_SOURCE_RANGE_START__" to="__APP_GATEWAY_SOURCE_RANGE_END__" />
+  </ip-filter>
+</fragment>

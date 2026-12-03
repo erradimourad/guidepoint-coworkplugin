@@ -1,0 +1,12 @@
+{
+  "resource": "__PUBLIC_MCP_URL__",
+  "authorization_servers": [
+    "https://login.microsoftonline.com/__TENANT_ID__/v2.0"
+  ],
+  "scopes_supported": [
+    "__SSO_APPLICATION_ID_URI__/Guidepoint.Access"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ]
+}

@@ -118,11 +118,19 @@ Do not assume DCR works simply because a manifest omits authentication.
 
 ## Track 1 - OAuth/Entra-protected integration
 
+For gateway configuration, use the [APIM policy templates and setup
+instructions](oauth/README.md). They cover token validation, Application Gateway
+WAF filtering, APIM origin restrictions and an optional gateway-source IP
+fragment, per-user throttling, backend credentials, protected-resource metadata,
+and deployment checks. Configure Application Gateway and APIM separately; these
+files are not plugin ZIP contents.
+
 ### 1. Agree the two identity boundaries
 
 ```text
 Cowork user
   -> Microsoft Enterprise token store / Entra sign-in
+  -> public Application Gateway/WAF MCP endpoint
   -> OAuth-protected APIM MCP route
   -> separately authorized Guidepoint OAuth connection
   -> Guidepoint MCP
@@ -171,6 +179,11 @@ and session behavior. Before activation:
    token to Guidepoint as if it were a Guidepoint access token.
 7. Preserve MCP/session headers and unbuffered responses. Do not copy a generic
    policy over a working gateway or unconditionally delete forwarding headers.
+8. Restrict APIM to traffic through Application Gateway. Filter confirmed Cowork
+   egress ranges at WAF; an optional APIM IP filter instead allows the gateway's
+   source addresses as seen by APIM. If private networking already enforces this
+   isolation, the APIM IP filter is defense in depth rather than a requirement.
+   Keep token validation mandatory in either case.
 
 Use the [APIM Credential Manager guide](https://learn.microsoft.com/azure/api-management/credentials-overview) for backend token management and
 refresh details. A protected new route does not close an older anonymous route
